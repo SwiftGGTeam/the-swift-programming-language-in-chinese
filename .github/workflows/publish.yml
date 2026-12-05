@@ -1,10 +1,10 @@
 name: Deploy to GitHub Pages
 
 on:
-  # 在推送到 Swift-6.1 分支时触发
+  # 在推送到 main 分支时触发
   push:
     branches:
-      - Swift-6.1
+      - main
   
   # 允许手动触发
   workflow_dispatch:
@@ -27,10 +27,10 @@ jobs:
     runs-on: macos-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       
       - name: Setup Pages
-        uses: actions/configure-pages@v4
+        uses: actions/configure-pages@v6
       
       - name: Select Xcode
         run: sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
@@ -75,7 +75,7 @@ jobs:
         run: rm -f TSPL.docc/header.html
       
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
 
   # 部署作业
   deploy:
@@ -87,4 +87,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
