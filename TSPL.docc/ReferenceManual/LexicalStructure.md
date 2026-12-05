@@ -54,7 +54,7 @@ Swift 的 *词法结构* 描述了哪些字符序列构成了语言中的合法�
 
 即使声明具有 `public` 访问级别修饰符，也应将以下内容视为仅内部使用：以下划线开头的标识符、第一个参数标签以下划线开头的下标操作，以及第一个参数标签以下划线开头的构造函数。这个约定允许框架作者以此方式标记某个 API 的一部分内容，以防止客户端与之交互或依赖，尽管某些限制要求这些声明是公开可访问的。此外，以两个下划线开头的标识符需保留给 Swift 编译器和标准库使用。
 
-要将保留字用作标识符，可以在其前后加上反引号（\`）。例如，`class` 不是一个合法的标识符，但 `` `class` `` 是合法的。反引号不被视为标识符的一部分；`` `x` `` 和 `x` 具有相同的指代含义。
+要将保留字用作标识符，或在标识符中包含空白等特殊字符，可以在其前后加上反引号（\`）。例如，`class`、`100` 和 `model & test` 都不是合法的标识符，但 `` `class` ``、`` `100` `` 和 `` `model & test` `` 是合法的。反引号不被视为标识符的一部分；`` `x` `` 和 `x` 具有相同的指代含义。
 
 <!--
 The paragraph above produces a link-resolution warning
@@ -63,6 +63,81 @@ because of a known issue with ` in code voice.
 https://github.com/swiftlang/swift-book/issues/71
 https://github.com/swiftlang/swift-markdown/issues/93
 -->
+
+原始标识符（raw identifier）可以包含除以下字符之外的任意 Unicode 标量值：
+
+- 反引号 (`` ` ``)
+- 反斜杠 (`\`)
+- 空字符 (U+0000)
+- 水平制表符 (U+0009)
+- 换行符 (U+000A)
+- 垂直制表符 (U+000B)
+- 回车符 (U+000D)
+- 下一行符（Next line）(U+0085)
+- 不换行空格（Nonbreaking space）(U+00A0)
+- 欧甘空格（Ogham space mark）(U+1680)
+- En 方空格（En quad）(U+2000)
+- Em 方空格（Em quad）(U+2001)
+- En 空格（En space）(U+2002)
+- Em 空格（Em space）(U+2003)
+- 三分之一 Em 空格（Three-per-em space）(U+2004)
+- 四分之一 Em 空格（Four-per-em space）(U+2005)
+- 六分之一 Em 空格（Six-per-em space）(U+2006)
+- 数字空格（Figure space）(U+2007)
+- 标点空格（Punctuation space）(U+2008)
+- 细空格（Thin space）(U+2009)
+- 极细空格（Hair space）(U+200A)
+- 行分隔符（Line separator）(U+2028)
+- 段落分隔符（Paragraph separator）(U+2029)
+- 窄不换行空格（Narrow nonbreaking space）(U+202F)
+- 中等数学空格（Medium mathematical space）(U+205F)
+- 表意文字空格（Ideographic space）(U+3000)
+
+<!--
+The list above states the rules from SE-0451 without nested negation.
+The acceptance revision (https://forums.swift.org/t/76387)
+lists the rules as follows:
+
+>>>
+The only whitespace that should be permitted in a raw identifier is
+`Pattern_White_Space` (which is stable), minus line/paragraph separators, and
+minus any already forbidden ASCII characters (like U+0009). That leaves
+{U+0020, U+200E, U+200F}.
+
+All other `White_Space` not in the set above, as defined in the Unicode 16.0.0
+standard, should be forbidden.
+>>>
+
+The list above also avoids discussing whitespace characters
+using a different definition of whitespace
+from what's in the Whitespace and Comments section above.
+
+0009..000D    ; Pattern_White_Space # Cc   [5] <control-0009>..<control-000D>
+0020          ; Pattern_White_Space # Zs       SPACE
+0085          ; Pattern_White_Space # Cc       <control-0085>
+200E..200F    ; Pattern_White_Space # Cf   [2] LEFT-TO-RIGHT MARK..RIGHT-TO-LEFT MARK
+2028          ; Pattern_White_Space # Zl       LINE SEPARATOR
+2029          ; Pattern_White_Space # Zp       PARAGRAPH SEPARATOR
+
+0009..000D    ; White_Space # Cc   [5] <control-0009>..<control-000D>
+0020          ; White_Space # Zs       SPACE
+0085          ; White_Space # Cc       <control-0085>
+00A0          ; White_Space # Zs       NO-BREAK SPACE
+1680          ; White_Space # Zs       OGHAM SPACE MARK
+2000..200A    ; White_Space # Zs  [11] EN QUAD..HAIR SPACE
+2028          ; White_Space # Zl       LINE SEPARATOR
+2029          ; White_Space # Zp       PARAGRAPH SEPARATOR
+202F          ; White_Space # Zs       NARROW NO-BREAK SPACE
+205F          ; White_Space # Zs       MEDIUM MATHEMATICAL SPACE
+3000          ; White_Space # Zs       IDEOGRAPHIC SPACE
+
+From https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt
+-->
+
+原始标识符可以包含空白，但不能只由空白组成。在原始标识符中，允许使用从左到右标记（U+200E）和从右到左标记（U+200F），它们被视为空白。原始标识符可以包含运算符字符（如 <doc:LexicalStructure#运算符> 中所述），但不能只由运算符字符组成。
+
+> 注意:
+> 在 Swift 6.2 之前，在标识符前后加上反引号的写法被称为 *转义标识符*（escaped identifier），并且仅限于将关键字用作标识符。
 
 在没有显式参数名称的闭包中，参数会被隐式命名为 `$0`、`$1`、`$2` 等。这些名称在闭包的范围内是合法的标识符。
 
@@ -86,7 +161,7 @@ https://github.com/swiftlang/swift-markdown/issues/93
 > 标识符的语法:
 >
 > *identifier* → *identifier-head* *identifier-characters*_?_ \
-> *identifier* → **`` ` ``** *identifier-head* *identifier-characters*_?_ **`` ` ``** \
+> *identifier* → *raw-identifier* \
 > *identifier* → *implicit-parameter-name* \
 > *identifier* → *property-wrapper-projection* \
 > *identifier-list* → *identifier* | *identifier* **`,`** *identifier-list*
@@ -115,6 +190,10 @@ https://github.com/swiftlang/swift-markdown/issues/93
 >
 > *implicit-parameter-name* → **`$`** *decimal-digits* \
 > *property-wrapper-projection* → **`$`** *identifier-characters*
+>
+> *raw-identifier* → **`` ` ``** *raw-identifier-characters* **`` ` ``** \
+> *raw-identifier-character* → 除 **`` ` ``**、**`\`**、U+0000、U+000A 或 U+000D 之外的任意 Unicode 标量值 \
+> *raw-identifier-characters* → *raw-identifier-character* *raw-identifier-characters*_?_
 
 ## 关键字和标点符号
 

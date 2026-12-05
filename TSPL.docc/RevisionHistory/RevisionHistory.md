@@ -2,6 +2,21 @@
 
 查看本书的最新更改。
 
+**2026-09-14**
+
+- 更新至 Swift 6.4。
+- 在 <doc:Protocols#类专属的协议> 章节中
+  添加了关于具有父类要求的协议的信息。
+- 在 <doc:LexicalStructure#标识符> 章节中
+  添加了关于原始标识符的信息。
+- 在 <doc:Attributes#attached> 章节中
+  添加了关于 Body 宏的信息。
+
+**2026-03-23**
+
+- 更新至 Swift 6.3。
+- 全文进行了小幅修正和补充。
+
 **2025-12-12**
 
 - 更新至 Swift 6.2.3。
@@ -26,7 +41,7 @@
   介绍了 `if case` 语法。
 - 在 <doc:Concurrency> 章节中
   添加了关于主 actor、隔离和全局 actor 的信息。
-- 添加了 <doc:Protocols#Implicit-Conformance-to-a-Protocol> 章节，
+- 添加了 <doc:Protocols#对协议的隐式遵循> 章节，
   介绍了如何遵循常见协议，
   无需显式编写遵循声明，
   以及如何抑制隐式遵循。
@@ -721,7 +736,7 @@
   Apple’s new programming language for building iOS and OS X apps.
 - 添加了关于协议中
   <doc:Protocols#Initializer-Requirements> 的新章节。
-- 添加了关于 <doc:Protocols#Class-Only-Protocols> 的新章节。
+- 添加了关于 <doc:Protocols#类专属的协议> 的新章节。
 - <doc:TheBasics#Assertions-and-Preconditions> 现在可以使用字符串插值。
   删除了相反的注释。
 - 更新了

@@ -39,6 +39,8 @@ If there's a stable URL we can use, make the macro protocols below links.
 
 - Extension 扩展宏：将 `extension` 作为此特性的第一个参数。实现宏的类型遵循 `ExtensionMacro` 协议。这些宏可以添加协议遵循、`where` 从句，以及宏所附加到的类型的成员的新声明。如果宏添加了协议遵循，请包含 `conformances:` 参数并指定这些协议。遵循列表包含协议名称、指向遵循列表项的类型别名，或者是遵循列表项的协议组合。嵌套类型上的扩展宏会展开为该文件顶层的扩展。你不能在扩展、类型别名或嵌套在函数内的类型上编写扩展宏，也不能使用扩展宏添加具有 peer 宏的扩展。
 
+- Body 宏：将 `body` 作为此特性的第一个参数。实现该宏的类型遵循 `BodyMacro` 协议。这些宏可以生成、修改或替换它们所附加的函数或访问器的函数体。任何给定的函数上最多只能编写一个 body 宏。如果提供了原始的函数体，它必须在语法上是正确的，但在宏展开之前不会对其进行类型检查。
+
 peer 和 member 宏角色需要一个 `names:` 参数，列出宏生成的符号名称。accessor 宏角色在宏生成 `willSet` 或 `didSet` 属性观察者时需要一个 `names:` 参数。生成属性观察者的 accessor 宏不能添加其他访问器，因为观察者仅适用于存储属性。如果宏在扩展内部添加声明，扩展宏角色也需要一个 `names:` 参数。当宏声明包含 `names:` 参数时，宏实现必须仅生成与该列表匹配的名称的符号。也就是说，宏不必为每个列出的名称生成符号。该参数的值是以下一个或多个项的列表：
 
 - `named(<#name#>)` 其中 *name* 是那个固定的符号名称，用于一个已知的名称。
@@ -972,7 +974,7 @@ class ExampleClass: NSObject {
 更多信息，请参见 [Importing Swift into Objective-C](https://developer.apple.com/documentation/swift/imported_c_and_objective-c_apis/importing_swift_into_objective-c)。
 
 > 注意:
-> `objc` 特性的参数也可以更改该声明的运行时名称。当调用与 Objective-C 运行时交互的函数（如 [`NSClassFromString(_:)`](https://developer.apple.com/documentation/foundation/1395135-nsclassfromstring)）时，以及在应用的 Info.plist 文件中指定类名时，使用运行时名称。如果通过传递参数指定名称，则该名称将用作 Objective-C 代码中的名称和运行时名称。如果省略参数，则 Objective-C 代码中使用的名称与 Swift 代码中的名称相匹配，并且运行时名称遵循 Swift 编译器的名称重整惯例。
+> `objc` 特性的参数也可以更改该声明的运行时名称。当调用与 Objective-C 运行时交互的函数（如 [`NSClassFromString(_:)`](https://developer.apple.com/documentation/foundation/nsclassfromstring(_:))）时，以及在应用的 Info.plist 文件中指定类名时，使用运行时名称。如果通过传递参数指定名称，则该名称将用作 Objective-C 代码中的名称和运行时名称。如果省略参数，则 Objective-C 代码中使用的名称与 Swift 代码中的名称相匹配，并且运行时名称遵循 Swift 编译器的名称重整惯例。
 
 ### objcMembers
 
@@ -1205,6 +1207,8 @@ s.$x.wrapper  // WrapperWithProjection 类型的值
   -> s.$x.wrapper  // WrapperWithProjection value
   ```
 -->
+
+如果被呈现值所包装的变量是用原始标识符命名的，那么你也需要使用原始标识符来引用该值的合成存储及其被呈现值。将下划线或美元符号写在反引号内；例如，`` someValue.`_some raw identifier` `` 引用名称中包含空格的属性的合成存储，而 `` someValue.`$some raw identifier` `` 引用它的被呈现值。
 
 ### resultBuilder
 
@@ -1847,7 +1851,7 @@ struct ArrayBuilder {
 
 将此特性应用于一个类，以指示它是应用程序委托。使用此特性相当于调用 `UIApplicationMain` 函数，并将此类的名称作为委托类的名称传递。
 
-如果你不使用此特性，请提供一个包含顶层代码的 `main.swift` 文件，该代码调用 [`UIApplicationMain(_:_:_:_:)`](https://developer.apple.com/documentation/uikit/1622933-uiapplicationmain) 函数。例如，如果你的应用使用自定义的 `UIApplication` 子类作为其主类，请调用 `UIApplicationMain(_:_:_:_:)` 函数，而不是使用此特性。
+如果你不使用此特性，请提供一个包含顶层代码的 `main.swift` 文件，该代码调用 [`UIApplicationMain(_:_:_:_:)`](https://developer.apple.com/documentation/uikit/uiapplicationmain(_:_:_:_:)-1yub7) 函数。例如，如果你的应用使用自定义的 `UIApplication` 子类作为其主类，请调用 `UIApplicationMain(_:_:_:_:)` 函数，而不是使用此特性。
 
 编译为可执行文件的 Swift 代码最多只能包含一个顶级入口点，详见 <doc:Declarations#顶级代码>。
 
@@ -1880,7 +1884,7 @@ struct ArrayBuilder {
 
 将此特性应用于顶级函数、实例方法、类方法或静态方法，以便在未使用前缀限定符（如模块名称、类型名称、实例变量或实例常量）的情况下使用该函数或方法时触发警告。使用此特性可以帮助减少在同一作用域内访问的具有相同名称的函数之间的歧义。
 
-例如，Swift 标准库包括一个顶级函数 [`min(_:_:)`](https://developer.apple.com/documentation/swift/1538339-min/) 和一个用于具有可比较元素的序列的 [`min()`](https://developer.apple.com/documentation/swift/sequence/1641174-min) 方法。序列方法使用 `warn_unqualified_access` 特性声明，以帮助减少在 `Sequence` 扩展中尝试使用其中一个或另一个时的混淆。
+例如，Swift 标准库包括一个顶级函数 [`min(_:_:)`](https://developer.apple.com/documentation/swift/min(_:_:)) 和一个用于具有可比较元素的序列的 [`min()`](https://developer.apple.com/documentation/swift/sequence/min()) 方法。序列方法使用 `warn_unqualified_access` 特性声明，以帮助减少在 `Sequence` 扩展中尝试使用其中一个或另一个时的混淆。
 
 ### Interface Builder 使用的声明特性
 

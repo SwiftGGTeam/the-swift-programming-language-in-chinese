@@ -1408,6 +1408,72 @@ protocol SomeClassOnlyProtocol: AnyObject, SomeInheritedProtocol {
   TODO: a Cacheable protocol might make a good example here?
 -->
 
+你还可以在协议的继承列表中指定一个具体的类，以要求所有遵循该协议的类型都必须是这个类的子类。
+
+```swift
+class Renderer {
+    func render(_ text: String) {
+        print(text)
+    }
+}
+
+protocol Widget: Renderer {
+    var title: String { get }
+}
+
+extension Widget {
+    func display() {
+        render(title)
+    }
+}
+
+class ButtonWidget: Renderer, Widget {
+    var title: String
+    init(title: String) {
+        self.title = title
+    }
+}
+
+let button = ButtonWidget(title: "OK")
+button.display()
+// 打印 “OK”。
+```
+
+<!--
+  - test: `classNameInProtocol`
+
+  ```swifttest
+  -> class Renderer {
+        func render(_ text: String) {
+            print(text)
+        }
+     }
+
+  -> protocol Widget: Renderer {
+        var title: String { get }
+     }
+
+  -> extension Widget {
+        func display() {
+            render(title)
+        }
+     }
+
+  -> class ButtonWidget: Renderer, Widget {
+        var title: String
+        init(title: String) {
+            self.title = title
+        }
+     }
+
+  -> let button = ButtonWidget(title: "OK")
+  -> button.display()
+  <- OK
+  ```
+-->
+
+在上面的例子中，`Widget` 只能被 `Renderer` 的子类遵循。由于该协议保证了每个遵循它的类型都是 `Renderer` 的子类，`Widget` 的协议扩展可以直接调用 `render(_:)`。父类要求比使用 `AnyObject` 更加严格：它把遵循范围限制在某个特定的类层级中，而不仅仅是任意类类型。当协议的实现依赖于某个特定基类的具体行为时，就可以使用这种方式。
+
 ## 协议组合
 
 要求一个类型同时遵循多个协议是很有用的。你可以使用 **协议组合** 来组合多个协议到一个要求里。协议组合的行为就和你定义的临时局部协议一样，拥有组合中所有协议的需求。协议组合不定义任何新的协议类型。

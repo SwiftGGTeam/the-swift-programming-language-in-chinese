@@ -35,7 +35,7 @@ Swift 中的数组、集合和字典对于它们可以存储的值和键的类�
 
 > 注意: Swift 的 `Array` 类型与 Foundation 的 `NSArray` 类进行了桥接。
 > 有关如何在 Foundation 和 Cocoa 中使用 `Array` 的更多信息，请参阅相关文档 
-> [Bridging Between Array and NSArray](https://developer.apple.com/documentation/swift/array#2846730).
+> [Bridging Between Array and NSArray](https://developer.apple.com/documentation/swift/array#Bridging-Between-Array-and-NSArray).
 
 ### 数组类型简写语法
 

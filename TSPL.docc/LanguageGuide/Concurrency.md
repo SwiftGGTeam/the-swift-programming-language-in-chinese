@@ -463,15 +463,17 @@ let photos = await withTaskGroup(of: Optional<Data>.self) { group in
 
 [`Task.isCancelled` instance]: https://developer.apple.com/documentation/swift/task/iscancelled-swift.property
 
-如果你的事务需要在被取消时立即收到提醒，可以使用 [`Task.withTaskCancellationHandler(operation:onCancel:isolation:)`][] 方法。例如：
+如果你的事务需要在被取消时立即收到提醒，可以使用 [`withTaskCancellationHandler(operation:onCancel:isolation:)`][] 函数。例如：
 
-[`Task.withTaskCancellationHandler(operation:onCancel:isolation:)`]: https://developer.apple.com/documentation/swift/withtaskcancellationhandler(operation:oncancel:isolation:)
+[`withTaskCancellationHandler(operation:onCancel:isolation:)`]: https://developer.apple.com/documentation/swift/withtaskcancellationhandler(operation:oncancel:isolation:)
 
 ```swift
-let task = await Task.withTaskCancellationHandler {
-    // ...
-} onCancel: {
-    print("Canceled!")
+let task = Task {
+    await withTaskCancellationHandler {
+        // ...
+    } onCancel: {
+        print("Canceled!")
+    }
 }
 
 // ... 一段时间之后 ...
@@ -1069,7 +1071,7 @@ See also this PR that adds Sendable conformance to FileDescriptor:
 https://github.com/apple/swift-system/pull/112
 -->
 
-你还可以使用不可用的遵循来抑制对协议的隐式遵循，如 <doc:Protocols#Implicit-Conformance-to-a-Protocol> 中所述。
+你还可以使用不可用的遵循来抑制对协议的隐式遵循，如 <doc:Protocols#对协议的隐式遵循> 中所述。
 
 <!--
   LEFTOVER OUTLINE BITS

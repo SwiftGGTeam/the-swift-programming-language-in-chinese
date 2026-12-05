@@ -4,6 +4,14 @@
 
 ## December 4, 2026
 
+### V6.4.0
+
+- **新增**: 同步官方 Swift 6.4 版本，翻译新增内容：原始标识符（<doc:LexicalStructure#标识符>）、具有父类要求的协议（<doc:Protocols#类专属的协议>）、Body 宏（<doc:Attributes#attached>）
+- **新增**: 官方修订历史中 Swift 6.3 与 Swift 6.4 的条目
+- **改进**: 同步官方的代码示例与 API 链接更新，移除已由官方删除的「语法总结」章节入口
+- **改进**: 修复多处指向「对协议的隐式遵循」一节的失效链接
+- **改进**: 修复 README 中失效的链接，更新当前翻译状态与贡献流程
+
 ### V6.2.4
 
 - **修复**: 修复「并发」章节中代码块显示错乱、`@MainActor` 示例无法正常渲染的问题（[#1429](https://github.com/SwiftGGTeam/the-swift-programming-language-in-chinese/issues/1429)）

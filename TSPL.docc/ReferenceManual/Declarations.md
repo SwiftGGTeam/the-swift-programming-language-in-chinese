@@ -1766,7 +1766,7 @@ protocol SomeProtocol: AnyObject {
 
   ```swifttest
   -> protocol SomeProtocol: AnyObject {
-         /* Protocol members go here */
+         /* Protocol members go here. */
      }
   ```
 -->
@@ -1775,6 +1775,26 @@ protocol SomeProtocol: AnyObject {
 
 > 注意:
 > 如果一个协议标记了 `objc` 特性，则 `AnyObject` 要求隐式应用于该协议；无需显式的将该协议标记为 `AnyObject` 要求。
+
+你也可以在*继承协议*列表中指定一个具体的类，从而将协议的采用限制为该类的子类。例如，以下协议只能被 `SomeBaseClass` 的子类采用：
+
+```swift
+class SomeBaseClass { /* ... */ }
+protocol SomeRefinedProtocol: SomeBaseClass {
+    /* 协议成员写在这里 */
+}
+```
+
+<!--
+  - test: `protocol-declaration-superclass`
+
+  ```swifttest
+  -> class SomeBaseClass {}
+  -> protocol SomeRefinedProtocol: SomeBaseClass {
+         /* Protocol members go here. */
+     }
+  ```
+-->
 
 协议是具名类型，因此它们可以出现在代码中与其他具名类型相同的位置，如 <doc:Protocols#协议作为类型> 中所讨论的。然而，你无法构造协议的实例，因为协议实际上并不提供它们所指定的要求的实现。
 

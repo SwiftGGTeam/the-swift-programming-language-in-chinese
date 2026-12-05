@@ -1109,7 +1109,7 @@ if let actualNumber = Int(possibleNumber) {
 
 “如果 `Int(possibleNumber)` 返回的可选 `Int` 中包含一个值，则将它赋值给名为 `actualNumber` 的新常量。”
 
-如果转换成功，`actualNumber` 常量就可以在 `if` 语句的第一个分支中使用。这个常量已经用可选中的值进行了初始化，并具有相应的非可选类型。在本例中，`possibleNumber` 的类型是 `Int?`，因此 `actualNumber` 的类型是 `Int`。
+如果转换成功，`actualNumber` 常量就可以在 `if` 语句的第一个分支中使用。这个常量已经用可选中的值进行了初始化，并具有相应的非可选类型。在本例中，`Int(possibleNumber)` 的类型是 `Int?`，因此 `actualNumber` 的类型是 `Int`。
 
 如果在访问原可选常量或变量的值后不需要再引用它，则可以考虑使用相同的名称来命名新常量或变量：
 
@@ -1499,7 +1499,7 @@ do {
   An assertion also lets you provide a suitable debug message as to the nature of the assert.
 -->
 
-你可以调用 Swift 标准库中的 [`assert(_:_:file:line:)`](https://developer.apple.com/documentation/swift/1541112-assert) 函数来编写断言。你可以向该函数传递一个计算结果为 `true` 或 `false` 的表达式，以及一条在条件结果为 `false` 时显示的信息。例如：
+你可以调用 Swift 标准库中的 [`assert(_:_:file:line:)`](https://developer.apple.com/documentation/swift/assert(_:_:file:line:)) 函数来编写断言。你可以向该函数传递一个计算结果为 `true` 或 `false` 的表达式，以及一条在条件结果为 `false` 时显示的信息。例如：
 
 ```swift
 let age = -3
@@ -1546,7 +1546,7 @@ assert(age >= 0)
   ```
 -->
 
-如果代码已经检查了条件，则使用 [`assertionFailure(_:file:line:)`](https://developer.apple.com/documentation/swift/1539616-assertionfailure) 函数来表示断言失败。例如：
+如果代码已经检查了条件，则使用 [`assertionFailure(_:file:line:)`](https://developer.apple.com/documentation/swift/assertionfailure(_:file:line:)) 函数来表示断言失败。例如：
 
 ```swift
 if age > 10 {
@@ -1578,7 +1578,7 @@ if age > 10 {
 
 当条件有可能为假，但*必须*为真才能继续执行代码时，请使用先决条件。例如，使用先决条件检查下标是否越界，或检查函数是否传递了有效值。
 
-你可以通过调用 [`precondition(_:_:file:line:)`](https://developer.apple.com/documentation/swift/1540960-precondition) 函数来编写先决条件。你可以向该函数传递一个计算结果为 `true` 或 `false` 的表达式，以及一条在条件结果为 `false` 时显示的信息。例如：
+你可以通过调用 [`precondition(_:_:file:line:)`](https://developer.apple.com/documentation/swift/precondition(_:_:file:line:)) 函数来编写先决条件。你可以向该函数传递一个计算结果为 `true` 或 `false` 的表达式，以及一条在条件结果为 `false` 时显示的信息。例如：
 
 ```swift
 // 在下标的实现中...
@@ -1596,7 +1596,7 @@ precondition(index > 0, "Index must be greater than zero.")
   ```
 -->
 
-你还可以调用 [`preconditionFailure(_:file:line:)`](https://developer.apple.com/documentation/swift/1539374-preconditionfailure) 函数来表示发生了故障，例如，如果执行了 switch 的默认情况，但所有有效输入数据本应由其他情况来处理。
+你还可以调用 [`preconditionFailure(_:file:line:)`](https://developer.apple.com/documentation/swift/preconditionfailure(_:file:line:)) 函数来表示发生了故障，例如，如果执行了 switch 的默认情况，但所有有效输入数据本应由其他情况来处理。
 
 > 备注: 如果以非检查模式（`-Ounchecked`）编译，则不会检查前置条件。编译器会假定前提条件总是为真，并据此优化代码。不过，无论优化设置如何，`fatalError(_:file:line:)` 函数始终会停止执行。
 >

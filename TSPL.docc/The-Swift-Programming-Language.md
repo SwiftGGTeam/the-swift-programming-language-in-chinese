@@ -1,4 +1,6 @@
-# The Swift Programming Language (6.2.3) 中文版
+# The Swift Programming Language (6.4) 中文版
+
+使用一门现代的通用编程语言，编写安全、快速且富有表现力的代码。
 
 @Metadata {
   @TechnologyRoot
@@ -61,7 +63,12 @@
 - <doc:Attributes>
 - <doc:Patterns>
 - <doc:GenericParametersAndArguments>
-- <doc:SummaryOfTheGrammar>
+
+<!--
+If you add a new chapter to the reference,
+also update bin/publish-book to summarize that chapter's formal grammar
+in the chapter at the end of the book.
+-->
 
 ### 修订历史
 
